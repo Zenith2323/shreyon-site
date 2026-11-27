@@ -3,162 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shreyon Pvt Ltd</title>
-<meta name="description" content="Shreyon is an innovation company from Thiruvananthapuram, Kerala. We bring new ideas to people's work, homes and daily life.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
-<style>
-  /* Layout idea: a left-aligned company register. One wide column, hairline rules,
-     the wordmark set large beside a stack of four bars (one bar per line of business). */
-  :root {
-    --paper: #f2f5f1;
-    --surface: #fbfcfa;
-    --ink: #14231f;
-    --muted: #54645e;
-    --line: #cdd6cf;
-    --accent: #0e6656;
-    --brass: #b98220;
-    --display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --body: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #0e1916;
-      --surface: #14221e;
-      --ink: #e6ede9;
-      --muted: #9bada6;
-      --line: #27372f;
-      --accent: #62c7b1;
-      --brass: #dba94e;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --paper: #0e1916;
-    --surface: #14221e;
-    --ink: #e6ede9;
-    --muted: #9bada6;
-    --line: #27372f;
-    --accent: #62c7b1;
-    --brass: #dba94e;
-    color-scheme: dark;
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 17px;
-    line-height: 1.6;
-  }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; }
-  p { margin: 0; }
-
-  /* Top bar */
-  .top {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-    gap: 8px 24px; padding: 20px 0; border-bottom: 1px solid var(--line);
-  }
-  .top .brand { display: flex; align-items: center; gap: 10px; }
-  .top .brand .tick { width: 16px; height: 3px; background: var(--brass); border-radius: 1px; flex: none; }
-  .top .name { font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
-  .top nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .top nav a { color: var(--ink); text-decoration: none; font-size: 15px; padding: 4px 0; }
-  .top nav a:hover { color: var(--accent); text-decoration: underline; }
-
-  /* Hero */
-  .hero { display: flex; flex-direction: column; gap: 22px; padding: 56px 0 52px; }
-  .mark { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-  .mark .rule { display: flex; align-items: center; gap: 14px; }
-  .mark .rule .bar { width: 34px; height: 3px; background: var(--brass); border-radius: 1px; flex: none; }
-  .mark .rule .what { font-size: 12.5px; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase; color: var(--muted); }
-  .hero h1 { font-size: clamp(56px, 15vw, 124px); line-height: 0.92; letter-spacing: -0.025em; }
-  .hero .lead { font-family: var(--display); font-size: clamp(22px, 4.6vw, 30px); line-height: 1.3; max-width: 22em; }
-  .hero .sub { color: var(--muted); max-width: 34em; }
-
-  /* Sections */
-  section { padding: 40px 0; border-top: 1px solid var(--line); }
-  .head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
-  .head h2 { font-size: 30px; line-height: 1.15; }
-  .head p { color: var(--muted); max-width: 36em; }
-
-  /* App rows */
-  .apps { display: flex; flex-direction: column; }
-  .app {
-    display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 8px 32px;
-    padding: 22px 0; border-top: 1px solid var(--line);
-  }
-  .app:first-child { border-top: 0; padding-top: 0; }
-  .app:last-child { padding-bottom: 0; }
-  .app .title { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .app h3 { font-size: 25px; line-height: 1.15; }
-  .app .body { display: flex; flex-direction: column; gap: 10px; }
-  .app .for { font-weight: 600; }
-  .app .desc { max-width: 34em; }
-  .facts { display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; margin: 0; padding: 0; }
-  .facts li { font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; background: var(--surface); }
-  .chip {
-    font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
-    color: var(--ink); border-left: 3px solid var(--brass); background: var(--surface);
-    padding: 3px 9px 3px 8px; border-radius: 0 3px 3px 0;
-  }
-  .chip.now { border-left-color: var(--accent); }
-
-  /* Lines of business */
-  .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
-  .lines.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lines li {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 18px;
-  }
-  .lines h3 { font-size: 21px; line-height: 1.2; }
-  .lines p { color: var(--muted); font-size: 16px; }
-
-  /* Contact */
-  .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; }
-  .contact dl { margin: 0; display: flex; flex-direction: column; gap: 4px; }
-  .contact dt { font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-  .contact dd { margin: 0; font-size: 19px; overflow-wrap: anywhere; }
-
-  /* Privacy */
-  .policy { display: flex; flex-direction: column; gap: 22px; max-width: 38em; }
-  .policy .date { color: var(--muted); font-size: 15px; }
-  .policy h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
-  .policy ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
-
-  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
-
-  @media (max-width: 640px) {
-    body { font-size: 16.5px; }
-    .hero { padding: 40px 0 38px; }
-    .app { grid-template-columns: minmax(0, 1fr); }
-    .lines, .lines.three, .contact { grid-template-columns: minmax(0, 1fr); }
-    .mark { gap: 11px; }
-  }
-</style>
+<title>Shreyon Pvt Ltd &mdash; Innovation company, Kerala</title>
+<meta name="description" content="Shreyon is an innovation company from Thiruvananthapuram, Kerala. We bring new ideas to people's work, homes and daily life. Our first products are apps.">
+<link rel="canonical" href="https://shreyon.com/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shreyon Pvt Ltd">
+<meta property="og:title" content="Shreyon Pvt Ltd &mdash; Innovation company, Kerala">
+<meta property="og:description" content="Shreyon is an innovation company from Thiruvananthapuram, Kerala. We bring new ideas to people's work, homes and daily life. Our first products are apps.">
+<meta property="og:url" content="https://shreyon.com/">
+<meta property="og:image" content="https://shreyon.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shreyon Pvt Ltd &mdash; Innovation company, Kerala">
+<meta name="twitter:description" content="Shreyon is an innovation company from Thiruvananthapuram, Kerala. We bring new ideas to people's work, homes and daily life. Our first products are apps.">
+<meta name="twitter:image" content="https://shreyon.com/assets/share.png">
+<meta name="theme-color" content="#f2f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1916" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Shreyon Pvt Ltd","alternateName":"Shreyon","url":"https://shreyon.com/","logo":"https://shreyon.com/assets/share.png","email":"support@shreyon.com","description":"Shreyon is an innovation company from Thiruvananthapuram, Kerala. We bring new ideas to people's work, homes and daily life.","address":{"@type":"PostalAddress","addressLocality":"Thiruvananthapuram","addressRegion":"Kerala","addressCountry":"IN"}}
+</script>
 </head>
 <body>
 <div class="wrap">
-
   <header class="top">
-    <span class="brand"><span class="tick" aria-hidden="true"></span><span class="name">Shreyon Pvt Ltd</span></span>
+    <a class="brand" href="/"><span class="tick" aria-hidden="true"></span><span class="name">Shreyon Pvt Ltd</span></a>
     <nav aria-label="Sections">
-      <a href="#vision">Vision</a>
-      <a href="#apps">Products</a>
-      <a href="#work">What we do</a>
-      <a href="#contact">Contact</a>
-      <a href="#privacy">Privacy</a>
+      <a href="/">Home</a>
+      <a href="/#apps">Products</a>
+      <a href="/#work">What we do</a>
+      <a href="/#contact">Contact</a>
     </nav>
   </header>
-
   <main>
     <div class="hero">
       <div class="mark">
@@ -173,22 +53,11 @@
     </div>
 
     <section id="vision">
-      <div class="head">
-        <h2>What we stand for</h2>
-      </div>
+      <div class="head"><h2>What we stand for</h2></div>
       <ul class="lines three">
-        <li>
-          <h3>Growth</h3>
-          <p>Getting better, one step at a time, for our users and for us.</p>
-        </li>
-        <li>
-          <h3>Future</h3>
-          <p>Building today what people will need tomorrow.</p>
-        </li>
-        <li>
-          <h3>People</h3>
-          <p>Every idea starts with a real person and a real need.</p>
-        </li>
+        <li><h3>Growth</h3><p>Getting better, one step at a time, for our users and for us.</p></li>
+        <li><h3>Future</h3><p>Building today what people will need tomorrow.</p></li>
+        <li><h3>People</h3><p>Every idea starts with a real person and a real need.</p></li>
       </ul>
     </section>
 
@@ -200,47 +69,35 @@
       <div class="apps">
         <article class="app">
           <div class="title">
-            <h3>SalesVayra</h3>
+            <h3><a href="/apps/salesvayra/">SalesVayra</a></h3>
             <span class="chip">In development</span>
           </div>
           <div class="body">
             <p class="for">For sales teams and their managers</p>
-            <p class="desc">One place for a sales team's daily work: customers, visits, orders, payments, targets and reports. Made for teams in many trades, from dealer sales to medical reps to showrooms.</p>
-            <ul class="facts">
-              <li>Works without internet</li>
-              <li>Your profile moves with you</li>
-            </ul>
+            <p class="desc">One place for a sales team's daily work: customers, visits, orders, payments, targets and reports.</p>
+            <p><a class="more" href="/apps/salesvayra/">Read about SalesVayra</a></p>
           </div>
         </article>
-
         <article class="app">
           <div class="title">
-            <h3>FinPilot</h3>
+            <h3><a href="/apps/finpilot/">FinPilot</a></h3>
             <span class="chip">In development</span>
           </div>
           <div class="body">
             <p class="for">For Indian households</p>
-            <p class="desc">A money safety app for the family. It shows where the household stands on income, costs, loans, savings and cover, and what needs care first.</p>
-            <ul class="facts">
-              <li>No ads</li>
-              <li>No commissions</li>
-              <li>No selling of your data</li>
-            </ul>
+            <p class="desc">A money safety app for the family. It shows where the household stands and what needs care first.</p>
+            <p><a class="more" href="/apps/finpilot/">Read about FinPilot</a></p>
           </div>
         </article>
-
         <article class="app">
           <div class="title">
-            <h3>Nityaradhya</h3>
+            <h3><a href="/apps/nityaradhya/">Nityaradhya</a></h3>
             <span class="chip">In development</span>
           </div>
           <div class="body">
             <p class="for">For daily Hindu practice</p>
-            <p class="desc">A daily companion with prayers, scripture reading, a Hindu calendar, temples across India, and traditional astrology.</p>
-            <ul class="facts">
-              <li>Works without internet</li>
-              <li>No ads</li>
-            </ul>
+            <p class="desc">A daily companion with prayers, scripture, the Hindu calendar, temples and traditional astrology.</p>
+            <p><a class="more" href="/apps/nityaradhya/">Read about Nityaradhya</a></p>
           </div>
         </article>
       </div>
@@ -252,26 +109,10 @@
         <p>We are not limited to one field. Apps come first. The other lines will follow.</p>
       </div>
       <ul class="lines">
-        <li>
-          <span class="chip now">Now</span>
-          <h3>Apps</h3>
-          <p>Mobile apps for work, home and faith.</p>
-        </li>
-        <li>
-          <span class="chip">Planned</span>
-          <h3>Technology services</h3>
-          <p>Software work for other businesses.</p>
-        </li>
-        <li>
-          <span class="chip">Planned</span>
-          <h3>Online selling</h3>
-          <p>Selling products through the internet.</p>
-        </li>
-        <li>
-          <span class="chip">Planned</span>
-          <h3>Interior and home solutions</h3>
-          <p>Materials and services for homes and interiors.</p>
-        </li>
+        <li><span class="chip now">Now</span><h3>Apps</h3><p>Mobile apps for work, home and faith.</p></li>
+        <li><span class="chip">Planned</span><h3>Technology services</h3><p>Software work for other businesses.</p></li>
+        <li><span class="chip">Planned</span><h3>Online selling</h3><p>Selling products through the internet.</p></li>
+        <li><span class="chip">Planned</span><h3>Interior and home solutions</h3><p>Materials and services for homes and interiors.</p></li>
       </ul>
     </section>
 
@@ -281,68 +122,17 @@
         <p>Write to us about any of our apps. We read every mail.</p>
       </div>
       <div class="contact">
-        <dl>
-          <dt>Email</dt>
-          <dd><a href="mailto:support@shreyon.com">support@shreyon.com</a></dd>
-        </dl>
-        <dl>
-          <dt>Place</dt>
-          <dd>Thiruvananthapuram, Kerala, India</dd>
-        </dl>
+        <dl><dt>Email</dt><dd><a href="mailto:support@shreyon.com">support@shreyon.com</a></dd></dl>
+        <dl><dt>Place</dt><dd>Thiruvananthapuram, Kerala, India</dd></dl>
       </div>
-    </section>
-
-    <section id="privacy">
-      <div class="head">
-        <h2>Privacy policy</h2>
-        <p>This policy is for the website shreyon.com.</p>
-      </div>
-      <div class="policy">
-        <p class="date">Last updated: 26 November 2026</p>
-
-        <div>
-          <h3>What this website collects</h3>
-          <ul>
-            <li>This website does not ask for your name, phone number or email.</li>
-            <li>It has no sign-up and no forms.</li>
-            <li>It does not use cookies.</li>
-            <li>It has no ads and no tracking tools.</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3>Server records</h3>
-          <p>The company that hosts this website may keep normal server records, such as the internet address of a visitor and the time of the visit. These records are used to keep the website running and safe.</p>
-        </div>
-
-        <div>
-          <h3>If you send us an email</h3>
-          <p>We use your email address and your message only to answer you. We do not sell them or share them for advertising.</p>
-        </div>
-
-        <div>
-          <h3>Our apps</h3>
-          <p>Each of our apps has its own privacy policy. It will be shown inside the app and on its app store page before the app is released.</p>
-        </div>
-
-        <div>
-          <h3>Changes</h3>
-          <p>If this policy changes, the new policy and its date will be shown on this page.</p>
-        </div>
-
-        <div>
-          <h3>Questions</h3>
-          <p>Write to <a href="mailto:support@shreyon.com">support@shreyon.com</a>.</p>
-        </div>
-      </div>
+      <p class="note">Our policies: <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms of use</a>, <a href="/data-deletion/">Delete my data</a>.</p>
     </section>
   </main>
-
   <footer>
-    <span>© 2026 Shreyon Pvt Ltd</span>
+    <span>&copy; 2026 Shreyon Pvt Ltd</span>
+    <span class="flinks"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/data-deletion/">Delete my data</a></span>
     <span>Thiruvananthapuram, Kerala, India</span>
   </footer>
-
 </div>
 </body>
 </html>
