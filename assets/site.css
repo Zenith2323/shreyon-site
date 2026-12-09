@@ -23,3 +23,5 @@
 .footer-inner>div>p{font-size:.75rem;letter-spacing:.09em}
 @media(max-width:650px){.brand-caption{font-size:.75rem}.hero-copy .eyebrow{font-size:.8125rem}.hero-foot{font-size:.8125rem}}
 @media(max-width:360px){.header-inner{gap:12px}.header-inner .wordmark span{display:none}.header-inner .wordmark{font-size:1.3rem}.hero-copy h1{font-size:2.65rem}}
+
+.footer-inner>.footer-legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;color:#9c8792;font-size:.75rem;line-height:1.65;margin-top:-8px}.footer-legal a{color:#9c8792;text-decoration:none}.footer-legal a:hover{color:var(--gold);text-decoration:underline}@media(max-width:650px){.footer-inner>.footer-legal{flex-direction:column;gap:2px;margin-top:-2px}}
