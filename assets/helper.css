@@ -1,0 +1,50 @@
+/* Ask Shreyon — on-page helper. No cookies, no storage, no network. */
+.sh-launch{position:fixed;right:20px;bottom:20px;z-index:9998;display:flex;align-items:center;gap:10px;
+ background:var(--wine);color:#fff;border:0;border-radius:999px;padding:13px 20px 13px 17px;cursor:pointer;
+ font:600 .9375rem/1 var(--body);box-shadow:0 6px 22px rgba(50,28,38,.28);transition:transform .18s,box-shadow .18s}
+.sh-launch:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(50,28,38,.34)}
+.sh-launch:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sh-launch svg{width:19px;height:19px;flex:none;fill:var(--gold)}
+.sh-launch[hidden]{display:none}
+
+.sh-panel{position:fixed;right:20px;bottom:20px;z-index:9999;width:min(385px,calc(100vw - 32px));
+ max-height:min(620px,calc(100vh - 40px));display:flex;flex-direction:column;background:var(--surface);
+ border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(50,28,38,.26)}
+.sh-panel[hidden]{display:none}
+.sh-head{background:var(--wine);color:#fff;padding:15px 16px;display:flex;align-items:flex-start;gap:12px;flex:none}
+.sh-head h2{font:600 1.0625rem/1.25 var(--display);margin:0;color:#fff}
+.sh-head p{margin:3px 0 0;font-size:.75rem;line-height:1.45;color:#e8d7c9}
+.sh-head .sh-x{margin-left:auto;background:transparent;border:0;color:#e8d7c9;font-size:1.45rem;line-height:1;
+ cursor:pointer;padding:0 2px;flex:none}
+.sh-head .sh-x:hover{color:#fff}
+.sh-head .sh-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+
+.sh-log{flex:1 1 auto;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+.sh-msg{max-width:88%;padding:11px 13px;border-radius:12px;font-size:.9375rem;line-height:1.6;white-space:pre-wrap}
+.sh-msg a{color:var(--accent)}
+.sh-bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:4px}
+.sh-you{align-self:flex-end;background:var(--wine);color:#fff;border-bottom-right-radius:4px}
+.sh-you a{color:var(--gold)}
+
+.sh-chips{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px;background:var(--paper);flex:none}
+.sh-chips button{background:var(--surface);border:1px solid var(--line);color:var(--accent);border-radius:999px;
+ padding:7px 12px;font:600 .8125rem/1 var(--body);cursor:pointer}
+.sh-chips button:hover{border-color:var(--gold);background:#fff8ec}
+.sh-chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.sh-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line);background:var(--surface);flex:none}
+.sh-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px 12px;
+ font:400 .9375rem var(--body);color:var(--ink);background:var(--paper)}
+.sh-form input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.sh-form button{background:var(--wine);color:#fff;border:0;border-radius:9px;padding:0 17px;
+ font:600 .875rem var(--body);cursor:pointer}
+.sh-form button:hover{background:var(--accent)}
+.sh-form button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.sh-foot{padding:0 13px 11px;background:var(--surface);font-size:.6875rem;line-height:1.5;color:var(--muted);flex:none}
+
+@media (max-width:520px){
+ .sh-panel{right:10px;left:10px;bottom:10px;width:auto;max-height:calc(100vh - 20px)}
+ .sh-launch{right:14px;bottom:14px;padding:12px 17px 12px 15px}
+}
+@media (prefers-reduced-motion:reduce){.sh-launch{transition:none}}
